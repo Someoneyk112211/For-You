@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For My Shikhu ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a0a1a 0%, #2d1b2e 40%, #1f0f1f 100%);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    color: #fff;
+    position: relative;
+  }
+
+  /* Falling hearts background */
+  .hearts-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .falling-heart {
+    position: absolute;
+    top: -40px;
+    font-size: 14px;
+    opacity: 0.6;
+    animation: fall linear infinite;
+    color: #ff6b9d;
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0.7;
+    }
+    100% {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Main content */
+  .container {
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.2rem;
+    color: #ffb6c1;
+    text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+    color: #e8b4c8;
+    margin-bottom: 40px;
+    font-weight: 300;
+    opacity: 0.9;
+  }
+
+  /* Hearts grid */
+  .hearts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    max-width: 340px;
+    width: 100%;
+  }
+
+  .heart-btn {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.4rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .heart-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.35), transparent 60%);
+    border-radius: 50%;
+  }
+
+  .heart-btn:active {
+    transform: scale(0.9);
+  }
+
+  .heart-btn:hover {
+    transform: scale(1.08);
+  }
+
+  /* Individual heart colors */
+  .heart-1 {
+    background: linear-gradient(145deg, #ff4d6d, #c9184a);
+    box-shadow: 0 10px 25px rgba(255, 77, 109, 0.45);
+  }
+  .heart-2 {
+    background: linear-gradient(145deg, #ff85a1, #ff5c8a);
+    box-shadow: 0 10px 25px rgba(255, 133, 161, 0.45);
+  }
+  .heart-3 {
+    background: linear-gradient(145deg, #c77dff, #9b5de5);
+    box-shadow: 0 10px 25px rgba(199, 125, 255, 0.45);
+  }
+  .heart-4 {
+    background: linear-gradient(145deg, #ffb703, #fb8500);
+    box-shadow: 0 10px 25px rgba(255, 183, 3, 0.45);
+  }
+
+  .heart-label {
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: #f8c8dc;
+    white-space: nowrap;
+    font-weight: 400;
+    opacity: 0.85;
+  }
+
+  /* Modal / Photo popup */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 5, 15, 0.88);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    padding: 20px;
+  }
+
+  .modal.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-content {
+    background: linear-gradient(160deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+    border: 1px solid rgba(255,182,193,0.25);
+    border-radius: 24px;
+    padding: 22px;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    transform: scale(0.85) translateY(30px);
+    transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .modal.active .modal-content {
+    transform: scale(1) translateY(0);
+  }
+
+  .photo-frame {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    border: 3px solid rgba(255,182,193,0.3);
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .photo-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.1rem;
+    color: #ffb6c1;
+    margin-bottom: 6px;
+  }
+
+  .photo-caption {
+    font-size: 0.9rem;
+    color: #e8c4d4;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    font-weight: 300;
+  }
+
+  .close-btn {
+    background: linear-gradient(145deg, #ff6b9d, #c9184a);
+    border: none;
+    color: white;
+    padding: 12px 32px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .close-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Small instruction */
+  .hint {
+    margin-top: 50px;
+    font-size: 0.8rem;
+    color: #d4a5b8;
+    opacity: 0.7;
+  }
+
+  /* Music note indicator */
+  .music-note {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    font-size: 1.3rem;
+    opacity: 0.7;
+    animation: pulse 1.8s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.2); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Falling hearts container -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <div class="container">
+    <h1 class="title">For You, My Sane</h1>
+    <p class="subtitle">Tap a heart to open a memory ✨</p>
+
+    <div class="hearts-grid">
+      <!-- Heart 1 - First Photo -->
+      <div style="position:relative">
+        <button class="heart-btn heart-1" onclick="openMemory(0)">❤️</button>
+        <div class="heart-label">Our First Photo</div>
+      </div>
+
+      <!-- Heart 2 - Best Photo -->
+      <div style="position:relative">
+        <button class="heart-btn heart-2" onclick="openMemory(1)">💕</button>
+        <div class="heart-label"> Our Best Photo</div>
+      </div>
+
+      <!-- Heart 3 - Cutest Photo -->
+      <div style="position:relative">
+        <button class="heart-btn heart-3" onclick="openMemory(2)">💜</button>
+        <div class="heart-label"> Our Cutest Photo</div>
+      </div>
+
+      <!-- Heart 4 - Romantic Photo -->
+      <div style="position:relative">
+        <button class="heart-btn heart-4" onclick="openMemory(3)">🧡</button>
+        <div class="heart-label">Romantic</div>
+      </div>
+    </div>
+
+    <p class="hint">Mero sane , sanam le hajur lai dherai maya garxa 💌</p>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <div class="music-note">🎵</div>
+      <div class="photo-frame">
+        <img id="modalImg" src="" alt="Our memory">
+      </div>
+      <h2 class="photo-title" id="modalTitle"></h2>
+      <p class="photo-caption" id="modalCaption"></p>
+      <button class="close-btn" onclick="closeMemory()">Close ❤️</button>
+    </div>
+  </div>
+
+  <!-- Audio elements (hidden) -->
+  <audio id="audio0" loop preload="auto"></audio>
+  <audio id="audio1" loop preload="auto"></audio>
+  <audio id="audio2" loop preload="auto"></audio>
+  <audio id="audio3" loop preload="auto"></audio>
+
+<script>
+  // ========== CUSTOMIZE HERE ==========
+  const memories = [
+    {
+      title: "Our First Photo",
+      caption: "The day everything began… I still feel the same butterflies.",
+      image: "1st photo.jpg",   // ← Replace with your first photo URL
+      audio: "PEHLI NAZAR MEIN (Lyrics).mp3" // ← Replace with your song
+    },
+    {
+      title: "Our Best Photo",
+      caption: "This is us at our happiest. I never want this feeling to end.",
+      image: "Best.jpg",   // ← Replace
+      audio: "Tum Se hi (slowedreverb)  Jab We Met  Kareena , Shahid Kapoor  Mohit Chauhan  LOFI JUKEBOX.mp3"
+    },
+    {
+      title: "Our Cutest Photo",
+      caption: "You look so adorable here… I fall in love all over again.",
+      image: "cutest.jpg",   // ← Replace
+      audio: "Zara Kabhi Meri Nazar Se Khud Ko Dekh Bhi  Tere Hawaale  Arijit Singh.mp3"
+    },
+    {
+      title: "Our Romantic Photo",
+      caption: "Every moment with you feels like a fairytale. I love you endlessly.",
+      image: "romantic.jpg",   // ← Replace
+      audio: "Dekh lena.mp3"
+    }
+  ];
+  // ====================================
+
+  // Create falling hearts
+  function createFallingHearts() {
+    const container = document.getElementById('heartsBg');
+    const heartSymbols = ['❤️', '💕', '💗', '💖', '💘', '💞'];
+    
+    for (let i = 0; i < 25; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'falling-heart';
+      heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (10 + Math.random() * 16) + 'px';
+      heart.style.animationDuration = (6 + Math.random() * 10) + 's';
+      heart.style.animationDelay = Math.random() * 8 + 's';
+      heart.style.opacity = 0.3 + Math.random() * 0.5;
+      container.appendChild(heart);
+    }
+  }
+
+  createFallingHearts();
+
+  // Open memory
+  function openMemory(index) {
+    const mem = memories[index];
+    document.getElementById('modalImg').src = mem.image;
+    document.getElementById('modalTitle').textContent = mem.title;
+    document.getElementById('modalCaption').textContent = mem.caption;
+    document.getElementById('modal').classList.add('active');
+
+    // Stop all previous audio
+    stopAllAudio();
+
+    // Play the selected audio
+    const audio = document.getElementById('audio' + index);
+    audio.src = mem.audio;
+    audio.play().catch(e => console.log('Audio play blocked until interaction'));
+  }
+
+  // Close memory
+  function closeMemory() {
+    document.getElementById('modal').classList.remove('active');
+    stopAllAudio();
+  }
+
+  function stopAllAudio() {
+    for (let i = 0; i < 4; i++) {
+      const a = document.getElementById('audio' + i);
+      a.pause();
+      a.currentTime = 0;
+    }
+  }
+
+  // Close modal when clicking outside
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeMemory();
+  });
+
+  // Prevent scrolling when modal is open
+  document.getElementById('modal').addEventListener('touchmove', function(e) {
+    e.preventDefault();
+  }, { passive: false });
+</script>
+</body>
+</html>
